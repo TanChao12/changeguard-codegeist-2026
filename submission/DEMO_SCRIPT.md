@@ -5,21 +5,20 @@ fictional product). Result visible by 0:25. Spoken pace is about 140 words a min
 
 ## Before you record (all of these matter)
 
-1. **Uninstall the development copy** from the site, so the sidebar shows one ChangeGuard.
+1. Only the production copy is installed on the demo site (done), so the sidebar shows one ChangeGuard.
 2. **Reset CHG-1 to 25, Blocked** by running the seed script. Check CHG-1 shows 25, and CHG-2 is open and blocks it.
 3. **The live attestation can be shown only once.** Rehearse steps 1 to 4 as often as you like, never press *Record attestation*
    on CHG-1 until the real take. Lowering the risk: do the take in one go, with a screen recorder running continuously.
 4. **Blur the email address** in the `@` mention list, or add the `Reviewer: @Jennifer` line off camera (it shows your email).
-5. **Pre-enable MCP** in Atlassian Admin and connect Claude Code once beforehand (see the judge guide, Step 5). Run it once
-   before you record: **the MCP endpoint has not been tested yet**, so do not plan the 2:45 segment around it until it works.
-   If it does not work, replace that segment with a 40 s screen of the `agent-skill/SKILL.md` file and the tool list, and
-   do not say "live".
+5. **MCP is ready:** the tools are enabled in Atlassian Admin and Claude Code is signed in. Both tools were tested live. Start a
+   fresh Claude Code session in the project folder before recording and check that `/mcp` shows **changeguard** as connected.
 6. Warm the pages: open CHG-1 and the global page once so loads are 3 to 5 s, not 18 s. Cut waiting with a jump cut.
-7. Dry-run the agent's **Post checklist** action in a spare issue first. Only the agent *audit* was verified in production;
-   posting the checklist was verified in development only.
+7. The agent's **Post checklist** and attestation were both tested in production on CHG-7. CHG-7 stays in the list at 35, Blocked,
+   and holds ledger entry 3, so the CHG-1 attestation becomes entry 4.
 8. Browser zoom 125%, window 1920x1080, hide bookmarks, no notifications. Do not use music, or use only music you have the
    rights to. Show no third-party logos other than Atlassian product names used descriptively.
-9. Cover image: open `submission/ARCHITECTURE.html` in Chrome and screenshot it for the Devpost gallery and the intro.
+9. Cover image: use `submission/screenshots/01-architecture.png`.
+10. Collapse the Jira sidebar: its app recommendations show third-party logos.
 
 ---
 
@@ -53,7 +52,7 @@ framework tag (ISO 13485) and the provenance tag. Pause 2 s on the score.
 
 **On screen:** click **Remediate with Rovo Agent**. Rovo Chat opens with "ChangeGuard Compliance Copilot" and the audit prompt
 sent. Let the answer stream (cut the wait). It lists gaps as short bullets with control references. Then type:
-`Post a remediation checklist on CHG-1.` The agent asks for confirmation; type `yes`. Cut to the CHG-1 comment showing the
+`Post a remediation checklist on CHG-1.` Rovo shows a review card; click **Confirm selected**. Cut to the CHG-1 comment showing the
 checklist.
 
 **Say:**
@@ -70,7 +69,7 @@ checklist.
   7 teams, from the Teamwork Graph, for 2 s.
 - 2:15 to 2:27, **Record Verified Attestation**, type a note, **Record attestation**. Score becomes **100 / 100, Audit ready**.
   Show the ledger entry with its hash.
-- 2:27 to 2:37, open the sidebar app **ChangeGuard > Audit ledger** and click **Verify Chain Integrity**. "Chain verified", with
+- 2:27 to 2:37, open the sidebar app **ChangeGuard > Audit ledger** and click **Verify Chain Integrity**. "Chain integrity verified", with
   the head hash.
 - 2:37 to 2:45, **Policy and export > Export Audit Packet**; show the preview with full hashes.
 
@@ -104,7 +103,7 @@ title card with the install link.
 **Say:**
 > "ChangeGuard gives QA and compliance leads the evidence gap before release, not at the audit. Teamwork Graph for context,
 > a Rovo agent to close the gaps, a tamper-evident ledger, and MCP so even coding agents respect the gate. Everything runs on
-> Atlassian: no external servers, no keys, no extra fees. Built for regulated teams to ship with confidence."
+> Atlassian: no external servers and no API keys. Built for regulated teams to ship with confidence."
 
 ---
 

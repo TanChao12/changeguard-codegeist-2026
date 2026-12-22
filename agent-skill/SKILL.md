@@ -11,7 +11,7 @@ Both tools are read-only: they never edit an issue, post a comment or sign anyth
 ## Setup, once
 
 1. A site or organization admin opens Atlassian Administration > Apps > Sites > your site > Connected apps > ChangeGuard,
-   and turns on the two tools under **Tools**. They are off by default.
+   View app details, and clicks **Enable tools** under **Tools**. This covers both tools. They are off by default.
 2. Add the server to your client. For Claude Code:
 
    ```
