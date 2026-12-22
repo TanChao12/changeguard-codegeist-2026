@@ -25,7 +25,8 @@ When a user opens a ChangeGuard screen, runs the Rovo agent or uses its MCP tool
 Stored in Forge storage, inside Atlassian's infrastructure and separated by installation:
 
 - The compliance policy (framework, required gates, minimum score).
-- The latest readiness result for each evaluated issue.
+- The latest readiness result for each evaluated issue. It can include personal data: the display names of the reviewers found
+  on the issue, and the Atlassian account ID of the person who ran the check.
 - The approval ledger: for each attestation, the issue key, the Atlassian account ID of the person who recorded it, the time,
   the score, the framework, an optional free-text note, and hash values.
 
