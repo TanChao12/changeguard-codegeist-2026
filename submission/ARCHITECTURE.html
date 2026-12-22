@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChangeGuard architecture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  body { display: flex; justify-content: center; }
+  svg { width: 100%; max-width: 1920px; height: auto; display: block; }
+  text { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #172B4D; }
+  .title { font-size: 34px; font-weight: 700; }
+  .sub { font-size: 18px; fill: #505F79; }
+  .h { font-size: 20px; font-weight: 700; }
+  .t { font-size: 16px; }
+  .m { font-size: 15px; font-family: Consolas, "SFMono-Regular", Menlo, monospace; fill: #0747A6; }
+  .s { font-size: 14px; fill: #505F79; }
+  .lab { font-size: 13px; font-weight: 600; fill: #505F79; text-anchor: middle; }
+  .col { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; fill: #6B778C; }
+  .card { fill: #ffffff; stroke: #C1C7D0; stroke-width: 1.5; }
+  .zone { fill: #F4F5F7; stroke: #DFE1E6; stroke-width: 1.5; }
+  .blue { fill: #DEEBFF; stroke: #4C9AFF; stroke-width: 1.5; }
+  .green { fill: #E3FCEF; stroke: #57D9A3; stroke-width: 1.5; }
+  .purple { fill: #EAE6FF; stroke: #998DD9; stroke-width: 1.5; }
+  .amber { fill: #FFFAE6; stroke: #FFC400; stroke-width: 1.5; }
+  .line { stroke: #42526E; stroke-width: 2.2; fill: none; }
+  .dash { stroke: #6B778C; stroke-width: 2; fill: none; stroke-dasharray: 7 6; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1090" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="ChangeGuard architecture: Jira and Confluence feed Teamwork Graph and REST evidence into the ChangeGuard Forge app, which serves UI Kit panels, a Rovo agent and an Atlassian MCP server.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#42526E"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B778C"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="60" y="76" class="title">ChangeGuard architecture</text>
+  <text x="60" y="108" class="sub">Evidence flows left to right. Everything inside the dashed frame runs on Atlassian: no external servers, no Forge LLM.</text>
+
+  <!-- Column labels -->
+  <text x="60" y="168" class="col">1. ATLASSIAN DATA</text>
+  <text x="430" y="168" class="col">2. CONTEXT</text>
+  <text x="830" y="168" class="col">3. FORGE APP</text>
+  <text x="1420" y="168" class="col">4. AGENTS AND CLIENTS</text>
+
+  <!-- Runs-on-Atlassian frame -->
+  <rect x="30" y="140" width="1860" height="770" rx="18" fill="none" stroke="#0052CC" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="1866" y="886" class="s" text-anchor="end" style="fill:#0052CC;font-weight:600">Runs on Atlassian</text>
+
+  <!-- 1. Jira -->
+  <rect x="60" y="190" width="300" height="200" rx="12" class="blue"/>
+  <text x="84" y="226" class="h">Jira Cloud</text>
+  <text x="84" y="258" class="t">Issues, status, assignee</text>
+  <text x="84" y="286" class="t">Issue links and blockers</text>
+  <text x="84" y="314" class="t">Remote links to pages</text>
+  <text x="84" y="342" class="t">Reviewer fields and mentions</text>
+  <text x="84" y="370" class="s">Permissions checked as the user</text>
+
+  <!-- 1. Confluence -->
+  <rect x="60" y="440" width="300" height="200" rx="12" class="blue"/>
+  <text x="84" y="476" class="h">Confluence Cloud</text>
+  <text x="84" y="508" class="t">Linked SOP and risk pages</text>
+  <text x="84" y="536" class="t">Page status (current)</text>
+  <text x="84" y="564" class="t">Approval labels</text>
+  <text x="84" y="592" class="t">Risk assessment heading</text>
+  <text x="84" y="620" class="s">Optional: gates 1 and 2 need it</text>
+
+  <!-- 2. Teamwork Graph -->
+  <rect x="430" y="190" width="340" height="300" rx="12" class="purple"/>
+  <text x="454" y="226" class="h">Teamwork Graph</text>
+  <text x="454" y="252" class="s">Curated queries, run as the user</text>
+  <rect x="454" y="272" width="292" height="40" rx="8" class="card"/>
+  <text x="470" y="298" class="m">jiraWorkItemHierarchy</text>
+  <rect x="454" y="322" width="292" height="40" rx="8" class="card"/>
+  <text x="470" y="348" class="m">confluencePageOwners</text>
+  <rect x="454" y="372" width="292" height="40" rx="8" class="card"/>
+  <text x="470" y="398" class="m">atlassianUserInTeams</text>
+  <text x="454" y="440" class="t">Blast radius: blockers, impact,</text>
+  <text x="454" y="464" class="t">owners, shared teams</text>
+
+  <!-- 2. Fallback -->
+  <rect x="430" y="540" width="340" height="100" rx="12" class="amber"/>
+  <text x="454" y="576" class="h">Fail-soft fallback</text>
+  <text x="454" y="604" class="t">Graph error or timeout: Jira and</text>
+  <text x="454" y="626" class="t">Confluence REST, source shown</text>
+
+  <!-- Arrows: data to context -->
+  <line x1="360" y1="290" x2="428" y2="290" class="line" marker-end="url(#arrow)"/>
+  <path d="M360 390 H395 V580 H428" class="dash" marker-end="url(#arrowg)"/>
+  <path d="M360 560 H395" class="dash"/>
+  <text x="378" y="660" class="lab">REST</text>
+  <text x="394" y="268" class="lab">index</text>
+  <!-- Graph to fallback relationship -->
+  <line x1="600" y1="492" x2="600" y2="538" class="dash" marker-end="url(#arrowg)"/>
+  <text x="684" y="522" class="lab">if it fails</text>
+
+  <!-- 3. Forge app container -->
+  <rect x="830" y="190" width="520" height="680" rx="14" class="zone"/>
+  <text x="854" y="224" class="h">ChangeGuard Forge app</text>
+  <text x="1326" y="224" class="s" text-anchor="end">nodejs24.x</text>
+
+  <!-- Engine -->
+  <rect x="854" y="246" width="472" height="190" rx="12" class="green"/>
+  <text x="878" y="282" class="h">Compliance engine</text>
+  <text x="878" y="310" class="t">Five fixed gates, scored out of 100</text>
+  <text x="878" y="336" class="t">ISO 13485, FDA 21 CFR 11, SOX ITGC</text>
+  <text x="878" y="362" class="t">Status: Blocked, At risk, Audit ready</text>
+  <text x="878" y="388" class="t">Provenance on every fact</text>
+  <text x="878" y="418" class="s">Pure TypeScript, no AI scoring, 97 tests</text>
+
+  <!-- Ledger -->
+  <rect x="854" y="476" width="472" height="190" rx="12" class="green"/>
+  <text x="878" y="512" class="h">SHA-256 ledger</text>
+  <text x="878" y="540" class="t">Hash-chained attestations, Forge KVS</text>
+  <text x="878" y="566" class="t">Appends cannot collide (FAIL_IF_EXISTS)</text>
+  <text x="878" y="592" class="t">Verify chain, export audit packet</text>
+  <text x="878" y="622" class="s">Tamper-evident, not an e-signature</text>
+  <text x="878" y="646" class="s">Storage scope: storage:app</text>
+
+  <!-- UI Kit -->
+  <rect x="854" y="706" width="472" height="140" rx="12" class="blue"/>
+  <text x="878" y="740" class="h">UI Kit screens</text>
+  <text x="878" y="768" class="t">Issue panel</text>
+  <text x="1010" y="768" class="m">jira:issuePanel</text>
+  <text x="878" y="796" class="t">Audit Command Center</text>
+  <text x="1090" y="796" class="m">jira:globalPage</text>
+  <text x="878" y="824" class="s">Button: Remediate with Rovo Agent (rovo.open)</text>
+
+  <!-- Arrows inside the app -->
+  <line x1="1090" y1="436" x2="1090" y2="474" class="line" marker-end="url(#arrow)"/>
+  <line x1="1090" y1="666" x2="1090" y2="704" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Context into engine -->
+  <line x1="770" y1="340" x2="852" y2="340" class="line" marker-end="url(#arrow)"/>
+  <text x="811" y="318" class="lab">graph</text>
+  <path d="M770 590 H810 V400 H852" class="dash" marker-end="url(#arrowg)"/>
+
+  <!-- 4. Rovo agent -->
+  <rect x="1420" y="190" width="440" height="320" rx="12" class="purple"/>
+  <text x="1444" y="226" class="h">Rovo</text>
+  <text x="1444" y="258" class="t">Agent</text>
+  <text x="1580" y="258" class="m">rovo:agent</text>
+  <text x="1444" y="284" class="s">ChangeGuard Compliance Copilot</text>
+  <text x="1444" y="318" class="t">Skill</text>
+  <text x="1580" y="318" class="m">rovo:skill</text>
+  <text x="1444" y="344" class="s">change-audit procedure</text>
+  <text x="1444" y="378" class="t">Actions</text>
+  <text x="1580" y="378" class="m">action x 4</text>
+  <text x="1444" y="404" class="m" style="font-size:13px">analyze-change-context</text>
+  <text x="1444" y="426" class="m" style="font-size:13px">verify-audit-ledger</text>
+  <text x="1444" y="448" class="m" style="font-size:13px">post-remediation-checklist</text>
+  <text x="1444" y="470" class="m" style="font-size:13px">log-compliance-attestation</text>
+  <text x="1444" y="496" class="s">Writes ask for confirmation first</text>
+
+  <!-- 4. MCP -->
+  <rect x="1420" y="560" width="440" height="180" rx="12" class="blue"/>
+  <text x="1444" y="596" class="h">Atlassian MCP</text>
+  <text x="1444" y="626" class="m">rovo:mcp</text>
+  <text x="1580" y="626" class="s">changeguard-mcp</text>
+  <text x="1444" y="656" class="t">Two read-only tools:</text>
+  <text x="1444" y="682" class="m" style="font-size:13px">analyze-change-context</text>
+  <text x="1444" y="704" class="m" style="font-size:13px">verify-audit-ledger</text>
+  <text x="1444" y="728" class="s">Admin enables tools per site</text>
+
+  <!-- 4. External clients -->
+  <rect x="1420" y="940" width="440" height="120" rx="12" class="card"/>
+  <text x="1444" y="976" class="h">Claude Code, Cursor</text>
+  <text x="1444" y="1004" class="t">Release gate before merge or deploy</text>
+  <text x="1444" y="1030" class="m">agent-skill/SKILL.md</text>
+  <text x="1650" y="1030" class="s">open source (MIT)</text>
+
+  <!-- Arrows app to Rovo and MCP -->
+  <line x1="1350" y1="350" x2="1418" y2="350" class="line" marker-end="url(#arrow)"/>
+  <text x="1384" y="326" class="lab">4 actions</text>
+  <line x1="1350" y1="650" x2="1418" y2="650" class="line" marker-end="url(#arrow)"/>
+  <text x="1384" y="626" class="lab">2 reads</text>
+  <line x1="1640" y1="740" x2="1640" y2="938" class="line" marker-end="url(#arrow)"/>
+  <text x="1700" y="830" class="lab" text-anchor="start" style="text-anchor:start">MCP over OAuth</text>
+
+  <!-- Footer -->
+  <rect x="30" y="940" width="1360" height="120" rx="14" fill="#DEEBFF" stroke="#4C9AFF" stroke-width="1.5"/>
+  <text x="60" y="978" class="h">No external egress</text>
+  <text x="60" y="1006" class="t">No servers, API keys or accounts. No Forge LLM. Every call runs as the signed-in user.</text>
+  <text x="60" y="1032" class="s">Forge production 2.2.0. Scopes: storage, Jira work, Confluence pages, Teamwork Graph. Provenance is shown on each result.</text>
+</svg>
+</body>
+</html>
